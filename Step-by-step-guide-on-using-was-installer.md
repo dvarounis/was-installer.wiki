@@ -19,13 +19,18 @@
 
       For example in case we need to deploy 2 applications, _app1_ and _app2_, each with EAR file name pattern _app1-ear_ and _app2-ear_, in application server(Distributed or Standalone) _mysrv_ of Node _mynodeNode01_ the topology file would be like:
      
-    <?xml version="1.0" encoding="UTF-8"?>
-    <wastopology xmlns="http://www.gr.ibm.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.gr.ibm.com wastopology.xsd">
-      <server name="mysrv" nodename="mynodeNode01">
-         <application name="app1" earfileptrn="app1-ear" vhost="default_host"></application>
-         <application name="app2" earfileptrn="app2-ear" vhost="test_vhost">
-              <webserver name="ihs1" nodename="ihs1-node"/>
-         </application>
-      </server>
-    </wastopology>
+>     <?xml version="1.0" encoding="UTF-8"?>
+>     <wastopology xmlns="http://www.gr.ibm.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.gr.ibm.com wastopology.xsd">
+>       <server name="mysrv" nodename="mynodeNode01">
+>          <application name="app1" earfileptrn="app1-ear" vhost="default_host"></application>
+>          <application name="app2" earfileptrn="app2-ear" vhost="test_vhost">
+>               <webserver name="ihs1" nodename="ihs1-node"/>
+>          </application>
+>       </server>
+>     </wastopology>
 
+     You may see that the two applications can be bound to different virtual hosts(_default_host_ and _test_vhost_) and the app2 also has _ihs1_ IBM HTTP Server as additional target. The topology.xml can be more complex in order to depict the actual applications-to-targets(servers,cluster or (optionally)web servers) mapping.
+
+4. Upload the EAR files in the DMGR/WAS host where the script is installed
+
+5. Run the installer script to install/update the applications in the required targets(Servers or Clusters)
