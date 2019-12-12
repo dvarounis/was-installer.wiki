@@ -37,5 +37,6 @@ You may see that the two applications can be bound to different virtual hosts(_d
 
     In case the required EAR files cannot be pulled from an HTTP URL(e.g. an artifact repository) you have to upload those files by default in `binaries` sub directory of the current path of the script (this can be changed in installer.sh(see $BINDIR parameter)). 
 
-5. **Run the installer script to install/update the applications in the required targets(Servers or Clusters)**
+5. **Run the installer wrapper script to install/update the applications in the required targets(Servers or Clusters)**
 
+    The recommended way to run the installer script is through the wrapper script with the EAR file urls as parameters , i.e. `installer.sh [ <ear-url1> <ear-url2> ...]`. This can be done if the EAR files are uploaded in an artifact repository like Sonatype Nexus or Jfrog Artifactory. Alternative follow step 4 and run the installer.sh script without parameters.
