@@ -1,16 +1,31 @@
-1. Download the scripts in WAS Deployment Manager host or in Standalone WAS host
+1. **Download the scripts in WAS Deployment Manager host or in Standalone WAS host**
 
-Run `git clone https://github.com/dvarounis/was-installer.git` into your WAS user $HOME
+    Run `git clone https://github.com/dvarounis/was-installer.git` into your WAS user $HOME
 
-2. In case you are using Linux Environment edit the WAS parameters in wrapper script installer.sh like the following:
+2. **In case you are using Linux Environment you may want to use the wrapper script installer.sh. In order to do this edit WAS parameters in the bash script like the following:**
 
-     #Path to WAS DMGR profile
-     DMGR_HOME="/opt/ibm/websphere/appserver/profiles/Dmgr01"
-     #Prefer RMI Connector for most deployments, especially most time consuming
-     CONNECTOR_TYPE="RMI"
-     #BOOTSTRAP_ADDRESS Port(used for RMI Connector)
-     CONNECTOR_PORT=9809
-     #Prefer large XmX in case of large EAR applications
-     WSADMIN_HEAPSZ="-Xms256m -Xmx4096m"
 
-3. Edit topology.sample.xml to match your WAS application topology
+       #Path to WAS DMGR profile
+       DMGR_HOME="/opt/ibm/websphere/appserver/profiles/Dmgr01"
+       #Prefer RMI Connector for most deployments, especially most time consuming
+       CONNECTOR_TYPE="RMI"
+       #BOOTSTRAP_ADDRESS Port(used for RMI Connector)
+       CONNECTOR_PORT=9809
+       #Prefer large XmX in case of large EAR applications
+       WSADMIN_HEAPSZ="-Xms256m -Xmx4096m"
+
+
+3. **Edit topology.sample.xml to match your WAS application topology then rename it to topology.xml**
+
+      For example in case we need to deploy 2 applications, _app1_ and _app2_, each with EAR file name pattern _app1-ear_ and _app2-ear_, in application server(Distributed or Standalone) _mysrv_ of Node _mynodeNode01_ the topology file would be like:
+     
+    <?xml version="1.0" encoding="UTF-8"?>
+    <wastopology xmlns="http://www.gr.ibm.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.gr.ibm.com wastopology.xsd">
+      <server name="mysrv" nodename="mynodeNode01">
+         <application name="app1" earfileptrn="app1-ear" vhost="default_host"></application>
+         <application name="app2" earfileptrn="app2-ear" vhost="test_vhost">
+              <webserver name="ihs1" nodename="ihs1-node"/>
+         </application>
+      </server>
+    </wastopology>
+
