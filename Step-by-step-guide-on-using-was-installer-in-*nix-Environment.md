@@ -48,4 +48,4 @@ Alternative follow step 4 and run the installer.sh script without parameters.
 Then the wrapper script will call the wsadmin installer.py script in order to install all the EARs placed in `binaries` directory in WAS targets based on topology.xml.
 
 The wsadmin script will group all provided EARs by target(Server or Cluster) and deploy each target group serially.
-In case the target is a cluster it will make a rollout update operation, i.e. Stop each member of cluster, update with the EARs and then start the WAS Server serially.
+In case the target is a cluster it will make a rollout update operation(i.e. Stop each member of cluster, update with the EARs and then start the WAS Server serially) unless you set a `-S` flag in installer.sh which will handle the cluster deployment as a WAS Server deployment, i.e. it will Save and Synchronize the WAS configuration.
